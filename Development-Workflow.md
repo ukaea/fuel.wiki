@@ -9,17 +9,28 @@ How we make changes to FUEL: the rules, how the repository is organised, and a s
 4. **`main` only receives PRs from `dev`**, when the team agrees to make a release. The release process is still to be agreed.
 5. **One branch per change**, deleted after it is merged.
 
-Rules 2 and 3 are enforced by GitHub for everyone, admins included. Force-pushing to or deleting `dev` and `main` is also blocked.
 
 ## Repository structure
 
-### Branches
+### Branches 
 
 | Branch | What it is |
 |---|---|
 | `main` | Released versions of FUEL. |
 | `dev` | The working version. All PRs go here. Default branch. |
 | `<to-be-decided>` | Your working branch for one change, e.g. `13-dataset-concept` if working on issue 13. Made from `dev`, deleted after merging. |
+
+The branch naming structure is to be decided. A common standard is doing `feat/{shortname}-{issue number}` if adding something, or `fix/{shotname}-{issue number}`. Or we can keep it simpler and just have it be `{shortname}-{issue number}`.
+
+### PRs
+
+When a branch is ready to be merged, create a pull request into `dev` on GitHub. The description should contain:
+
+- a general description of the changes in the pull request
+- a link to the issue: `Closes #{issue number}` if the PR completes the issue, or `Related to #{issue number}` if it only does part of it
+- anything the reviewer should look at in particular
+
+Request at least one reviewer. The pull request cannot be merged until it has one approval, and you cannot approve your own.
 
 ### Folders and files
 
