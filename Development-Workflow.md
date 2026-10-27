@@ -1,0 +1,44 @@
+
+How we make changes to FUEL: the rules, how the repository is organised, and a step-by-step guide to pull requests (PRs).
+
+## Rules
+
+1. **All work goes into `dev`.** `dev` is the default branch, so new PRs target it automatically.
+2. **No direct pushes to `dev` or `main`.** Every change goes through a pull request.
+3. **Every PR needs at least one approving review**
+4. **`main` only receives PRs from `dev`**, when the team agrees to make a release. The release process is still to be agreed.
+5. **One branch per change**, deleted after it is merged.
+
+Rules 2 and 3 are enforced by GitHub for everyone, admins included. Force-pushing to or deleting `dev` and `main` is also blocked.
+
+## Repository structure
+
+### Branches
+
+| Branch | What it is |
+|---|---|
+| `main` | Released versions of FUEL. |
+| `dev` | The working version. All PRs go here. Default branch. |
+| `<to-be-decided>` | Your working branch for one change, e.g. `13-dataset-concept` if working on issue 13. Made from `dev`, deleted after merging. |
+
+### Folders and files
+
+| Path | Contents |
+|---|---|
+| `src/ontology/fuel.ttl` | The FUEL ontology (Turtle). Most changes happen here. |
+| `src/ontology/fuel_wikidata.ttl` | Mappings from FUEL terms to Wikidata. |
+| `src/scripts/ontology_build.py` | Generates the other RDF formats and the documentation website. Run by CI. |
+| `src/scripts/wikidata.py`, `wikidata_match.py` | Helpers for finding matching Wikidata entries for FUEL terms. |
+| `.github/workflows/` | GitHub Actions: `ci.yaml` checks the ontology (OWL DL profile and reasoning) and publishes the website; `fair.yaml` runs a FAIRness assessment on demand. |
+| `.github/ISSUE_TEMPLATE/` | The issue forms (new term, term revision, term retirement, competency question). |
+| `README.md` | Project overview and links. |
+| `AGENTS.md` | Instructions for AI coding assistants working on the ontology. |
+| `LICENSE.md` | Licence. |
+
+## Issues
+
+Rules on issues should be outlined in the README for clarity to users.
+
+## Kanban board 
+
+**pending**
