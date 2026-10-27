@@ -41,4 +41,14 @@ Rules on issues should be outlined in the README for clarity to users.
 
 ## Kanban board 
 
-**pending**
+We track work on the [FUEL board](PASTE-BOARD-LINK-HERE). Every open issue is added
+automatically. Pull requests are not added as separate cards. Instead, link a PR to its
+issue by writing `Closes #n` in the PR description.
+
+| Column | Meaning | How a card gets there |
+|---|---|---|
+| Backlog | New, not yet discussed. | Automatically, when an issue is opened. |
+| Ready | Agreed at the team meeting and ready to pick up. | Moved by the team at the meeting. |
+| In progress | Someone is assigned and working on it. | Moved by the person working on it. |
+| In review | A linked PR is open and waiting for review. | Moved by the PR author. |
+| Done | Finished. | Automatically, when the PR is merged (this closes the issue). |
