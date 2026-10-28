@@ -1,6 +1,35 @@
 
 How we make changes to FUEL: the rules, how the repository is organised, and a step-by-step guide to pull requests (PRs).
 
+## Step by Step
+
+1. Select and issue from the Backlog or the relevant Milestone. For example, issue # 42
+2. Pull the latest version on github of the dev branch into your working copy
+3. Create a branch named 'issue-42'. This can be done either locally or using github GUI (TODO: add link to explain difference) 
+4. Switch to the branch created on step 3 and do your magic:
+ (i) Write/generate the changes that solve the issue, and the tests that verify them.
+ (ii) Ensure previously existing tests pass 
+ (iii) Run linter (TODO: Precise in what cases we use linter, and what is the equivalent on the .ttl file) 
+ (iv) Commit changes at an appropriate granularity.  
+5. Synchronise again with the dev branch on github, to take into account any changes concurrently pushed by teammates.
+There are two ways of doing this: git merge origin/main (merges the branch with the content of what is currently in github)
+or git switch main
+  git pull
+  git switch issue-xx
+  git merge main
+(TODO: Move alternatives to a documentation page)
+6. Switch to the issue-42 branch and merge dev branch into it.
+7. If any conflicts are detected during the merge, resolve them following same pattern as Step 4 (NOTE: I'm aggregating steps from the STFC repo: Run unit tests; Check impact on coverage; Run e2e tests. What is each of this in the context of FuEL or in general to an Ontology Engineering project is TBD)
+8. Push the issue-42 branch to github so it is visible to other team members
+9. On github, go to the issue-42 branch and create a pull request to the dev branch
+10. Move the issue to "in Review" in the Board
+11. Wait for Pull Request Review to be completed. (TODO: Any special way of assigning reviewers?)
+12. If Reviewer has comments, go back to step 4 and make the necessary changes. Otherwise, proceed to next step.
+13. Wait for the automated build (if it exists, otherwise the reviewer should do these steps)
+14. Once a pull request is approved then it can be merged into dev 
+15. Move the issue to "Done" in the Board, this will close it automatically. 
+
+
 ## Rules
 
 1. **All work goes into `dev`.** `dev` is the default branch, so new PRs target it automatically.
