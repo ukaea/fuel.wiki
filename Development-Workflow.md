@@ -3,9 +3,9 @@ How we make changes to FUEL: the rules, how the repository is organised, and a s
 
 ## Step by Step
 
-1. Select and issue from the Backlog or the relevant Milestone. For example, issue # 42
+1. Select and issue from the Backlog or the relevant Milestone. For example, 13-dataset-concept
 2. Pull the latest version on github of the dev branch into your working copy
-3. Create a branch named 'issue-42'. This can be done either locally or using github GUI (TODO: add link to explain difference) 
+3. Create a branch named '13-dataset-concept'. This can be done either locally or using github GUI (TODO: add link to explain difference) 
 4. Switch to the branch created on step 3 and do your magic:
  (i) Write/generate the changes that solve the issue, and the tests that verify them.
  (ii) Ensure previously existing tests pass 
@@ -18,10 +18,10 @@ or git switch main
   git switch issue-xx
   git merge main
 (TODO: Move alternatives to a documentation page)
-6. Switch to the issue-42 branch and merge dev branch into it.
+6. Switch to the 13-dataset-concept branch and merge dev branch into it.
 7. If any conflicts are detected during the merge, resolve them following same pattern as Step 4 (NOTE: I'm aggregating steps from the STFC repo: Run unit tests; Check impact on coverage; Run e2e tests. What is each of this in the context of FuEL or in general to an Ontology Engineering project is TBD)
-8. Push the issue-42 branch to github so it is visible to other team members
-9. On github, go to the issue-42 branch and create a pull request to the dev branch
+8. Push the 13-dataset-concept branch to github so it is visible to other team members
+9. On github, go to the 13-dataset-concept branch and create a pull request to the dev branch
 10. Move the issue to "in Review" in the Board
 11. Wait for Pull Request Review to be completed. (TODO: Any special way of assigning reviewers?)
 12. If Reviewer has comments, go back to step 4 and make the necessary changes. Otherwise, proceed to next step.
@@ -47,9 +47,8 @@ or git switch main
 |---|---|
 | `main` | Released versions of FUEL. |
 | `dev` | The working version. All PRs go here. Default branch. |
-| `<to-be-decided>` | Your working branch for one change, e.g. `13-dataset-concept` if working on issue 13. Made from `dev`, deleted after merging. |
+| `{shortname}-{issue number}` | Your working branch for one change, e.g. `13-dataset-concept` if working on issue 13. Made from `dev`, deleted after merging. |
 
-The branch naming structure is to be decided. A common standard is doing `feat/{shortname}-{issue number}` if adding something, or `fix/{shotname}-{issue number}`. Or we can keep it simpler and just have it be `{shortname}-{issue number}`.
 
 ### PRs
 
