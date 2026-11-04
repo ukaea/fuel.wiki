@@ -8,7 +8,9 @@ How we make changes to FUEL: the rules, how the repository is organised, and a s
    git switch dev
    git pull
    ```
-3. Create a branch named '13-dataset-concept'. This can be done either [locally](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) or using [github GUI from the issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue) or the [repo page](https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository).
+3. Create a branch named `13-dataset-concept`. This can be done either:
+   - locally: `git switch -c 13-dataset-concept`, or
+   - on GitHub: on the issue page, under **Development** in the right-hand sidebar, click **Create a branch** ([GitHub guide](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue)). This also links the branch to the issue. To work on it locally, run `git fetch` and then `git switch 13-dataset-concept`.
 
 4. Switch to the branch created in step 3 and do your magic:
    1. Write/generate the changes that solve the issue, and the tests that verify them.
